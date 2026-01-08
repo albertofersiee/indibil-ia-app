@@ -1,0 +1,8 @@
+{
+  "name": "INDIBIL_IA: El Despertar de la Memoria de Ullastret",
+  "description": "Una propuesta museográfica de vanguardia con IA generativa, búsqueda académica y geolocalización.",
+  "requestFramePermissions": [
+    "microphone",
+    "geolocation"
+  ]
+}

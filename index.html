@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    
+    <!-- PWA Settings -->
+    <meta name="theme-color" content="#78350f">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="INDIBIL_IA">
+    
+    <!-- Enlace al manifest (Vite lo servirá desde root) -->
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3062/3062634.png">
+    
+    <title>INDIBIL_IA - El Despertar de Ullastret</title>
+    
+    <!-- Tailwind via CDN para mantener estilos existentes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              stone: {
+                850: '#1c1917',
+                950: '#0c0a09',
+              }
+            }
+          }
+        }
+      }
+    </script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- GOOGLE ANALYTICS 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RS1RTXNY7B"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-RS1RTXNY7B', { 'send_page_view': false });
+    </script>
+
+    <style>
+        :root {
+            --stone-bg: #fdfcfb; 
+            --stone-dark: #e8e2d5;
+            --clay: #1a0f0a;
+            --amber-accent: #78350f;
+        }
+
+        .dark {
+            --stone-bg: #0a0908; 
+            --stone-dark: #1a1816;
+            --clay: #fdfcfb;
+            --amber-accent: #fbbf24;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--stone-bg);
+            color: var(--clay);
+            overflow: hidden;
+            transition: background-color 0.5s ease;
+            overscroll-behavior: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        h1, h2, h3, .cinzel { font-family: 'Cinzel', serif; }
+        
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #78350f; border-radius: 10px; }
+        
+        @keyframes wave { 0%, 100% { height: 6px; } 50% { height: 18px; } }
+        .voice-bar { background-color: white; width: 4px; border-radius: 4px; animation: sound 0ms -800ms linear infinite alternate; will-change: height; }
+        @keyframes sound { 0% { height: 4px; opacity: 0.5; } 100% { height: 24px; opacity: 1; } }
+        @keyframes music-wave { 0%, 100% { height: 4px; } 50% { height: 14px; } }
+        @keyframes mic-ripple { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(2.2); opacity: 0; } }
+        @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+        .animate-shimmer { animation: shimmer 2s infinite linear; }
+        .ripple-effect {
+            position: absolute; top: 50%; left: 50%; width: 100%; height: 100%; margin-top: -50%; margin-left: -50%;
+            border-radius: 1.25rem; background: rgba(239, 68, 68, 0.5); z-index: 0;
+            animation: mic-ripple 2s cubic-bezier(0.23, 1, 0.32, 1) infinite; pointer-events: none;
+        }
+        .thinking-dot { animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+        .glass-nav { background: rgba(var(--stone-bg), 0.8); backdrop-filter: blur(12px); z-index: 100; }
+        .leaflet-container { border-radius: 1.5rem; filter: grayscale(0.2) contrast(1.1); }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2",
+    "vite": "https://esm.sh/vite@^7.3.1",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "leaflet": "https://esm.sh/leaflet@^1.9.4",
+    "idb-keyval": "https://esm.sh/idb-keyval@^6.2.2",
+    "docx": "https://esm.sh/docx@^9.5.1",
+    "jspdf": "https://esm.sh/jspdf@^4.0.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+    <!-- Entry point for Vite -->
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
